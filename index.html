@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniGuard - Universal Action Bridge</title>
+    <meta name="description"
+        content="A Gemini-powered universal bridge converting messy real-world inputs into verified, life-saving actions.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="mesh-background"></div>
+
+    <header class="glass-header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="pulse-icon">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M12 8v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <h1>OmniGuard</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hero-section text-center">
+            <h2 class="gradient-text">Universal Action Bridge</h2>
+            <p class="subtitle">Instantly convert unstructured chaos into verified, life-saving structured actions.</p>
+        </div>
+
+        <div class="app-grid">
+            <!-- Input Column -->
+            <div class="glass-card input-section">
+                <h3>Incoming Telemetry</h3>
+
+                <form id="analysis-form" class="form-grid">
+                    <div class="input-group">
+                        <label for="situation-text">Situation Report (Text/Voice Transcript)</label>
+                        <textarea id="situation-text" class="glass-input textarea"
+                            placeholder="e.g. 'Massive pileup on I-95 South, multiple injuries, severe weather incoming...'"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Supporting Data (Images/Reports)</label>
+                        <div class="drop-zone" id="drop-zone">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5" class="upload-icon">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                            </svg>
+                            <p>Drag & drop messy data here</p>
+                            <span class="text-xs text-muted">Supports images, text files, raw logs</span>
+                            <input type="file" id="file-input" hidden multiple>
+                        </div>
+                        <div id="file-preview-container" class="file-preview-grid"></div>
+                    </div>
+
+                    <button type="submit" class="primary-btn" id="analyze-btn">
+                        <span class="btn-text">Process Telemetry</span>
+                        <div class="loader hidden" id="btn-loader"></div>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Output Column -->
+            <div class="glass-card output-section">
+                <h3>Actionable Intelligence</h3>
+
+                <div id="results-container" class="results-container empty-state">
+                    <div class="empty-message">
+                        <div class="radar-dot"></div>
+                        <p>Awaiting incoming telemetry...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
